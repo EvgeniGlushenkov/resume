@@ -1,24 +1,37 @@
 (() => {
   const links = [...document.querySelectorAll('[data-skill]')];
   if (!links.length) return;
+  const stack = document.createElement('div');
+  stack.style.display = 'grid';
+  const panels = links.map(link => document.getElementById(link.dataset.skill));
+  panels[0].before(stack);
+  for (const panel of panels) {
+    stack.append(panel);
+    panel.style.gridArea = '1 / 1';
+    panel.style.minWidth = '0';
+  }
   let selected = 'ai';
   function render() {
     const requested = location.hash.slice(1);
     if (links.some(link => link.dataset.skill === requested)) selected = requested;
     for (const link of links) {
       const active = link.dataset.skill === selected;
-      document.getElementById(link.dataset.skill).hidden = !active;
+      const panel = document.getElementById(link.dataset.skill);
+      panel.style.visibility = active ? 'visible' : 'hidden';
+      panel.inert = !active;
       if (active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
   }
-  // Reveal the destination before the browser follows its anchor.
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (link && links.some(item => item.hash === link.hash)) {
-      document.getElementById(link.hash.slice(1)).hidden = false;
-    }
-  });
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      render();
+    });
+  }
+  window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
   render();
 })();
