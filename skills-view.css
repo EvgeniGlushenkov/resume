@@ -24,3 +24,7 @@
 #kam article:first-child { background: var(--blue-soft); }
 .skill-grid h4 { margin: 0 0 12px; font-size: 18px; }
 .skill-grid p { margin: 0; line-height: 1.55; }
+
+.skill-grid .telegram-tool { background: var(--blue-soft); max-width: 44rem; }
+.telegram-tool h3 { margin: 0 0 10px; }
+.telegram-tool a { display: inline-block; margin-top: 16px; color: var(--text); font-weight: 700; }
