@@ -5,6 +5,24 @@ const status = document.querySelector('#status');
 let fileUrl;
 let file;
 let nfcCard;
+let preparedPhoto;
+const photoInput = form.elements.photo;
+const photoPreview = document.querySelector('#photo-preview');
+const photoError = document.querySelector('#photo-error');
+
+photoInput.addEventListener('change', async () => {
+  preparedPhoto = null;
+  photoPreview.hidden = true;
+  photoError.textContent = '';
+  if (!photoInput.files[0]) return;
+  try {
+    preparedPhoto = await preparePhoto(photoInput.files[0]);
+    photoPreview.src = preparedPhoto;
+    photoPreview.hidden = false;
+  } catch {
+    photoError.textContent = 'Этот формат фото не открылся. Попробуйте JPG или PNG.';
+  }
+});
 
 async function preparePhoto(photo) {
   if (!photo?.size) return null;
@@ -36,9 +54,11 @@ form.addEventListener('submit', async event => {
   const first = data.first.trim();
   const last = data.last.trim();
   if (!first || !last) return;
-  let photo;
-  try { photo = await preparePhoto(data.photo); }
-  catch { status.textContent = 'Фото не удалось прочитать. Выберите другое изображение.'; result.hidden = false; return; }
+  let photo = preparedPhoto;
+  if (data.photo?.size && !photo) {
+    try { photo = await preparePhoto(data.photo); }
+    catch { photoError.textContent = 'Этот формат фото не открылся. Попробуйте JPG или PNG.'; return; }
+  }
   const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${escapeValue(last)};${escapeValue(first)};;;`, `FN:${escapeValue(first + ' ' + last)}`];
   for (const [field, key] of [['company', 'ORG'], ['role', 'TITLE'], ['phone', 'TEL;TYPE=CELL'], ['email', 'EMAIL'], ['site', 'URL']]) {
     if (data[field].trim()) lines.push(`${key}:${escapeValue(data[field])}`);
@@ -95,6 +115,21 @@ document.querySelector('#write-nfc').addEventListener('click', async () => {
     status.textContent = 'Контакт записан на NFC-метку. Проверьте чтение метки другим телефоном.';
   } catch (error) {
     status.textContent = error.name === 'NotAllowedError' ? 'Разрешите доступ к NFC и попробуйте ещё раз.' : 'Запись не удалась. Проверьте, что метка поддерживает NDEF и на ней хватает места.';
+  }
+});
+
+const nfcButton = document.querySelector('#write-nfc');
+if (!('NDEFReader' in window)) {
+  nfcButton.hidden = true;
+  document.querySelector('#nfc-help').textContent = 'Этот браузер не умеет записывать NFC-метки. Скопируйте данные контакта и запишите их через приложение для NFC на телефоне либо отправьте файл .vcf.';
+}
+document.querySelector('#copy-nfc').addEventListener('click', async () => {
+  if (!nfcCard) return;
+  try {
+    await navigator.clipboard.writeText(nfcCard);
+    status.textContent = 'Данные контакта скопированы. Вставьте их как текстовую запись в приложение для записи NFC.';
+  } catch {
+    status.textContent = 'Не удалось скопировать. Скачайте файл контакта .vcf.';
   }
 });
 
