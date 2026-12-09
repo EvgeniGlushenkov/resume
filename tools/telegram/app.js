@@ -27,7 +27,41 @@ if(mode==='phone'){let compact=value.trim().replace(/[\s().-]/g,'');if(!/^\+?\d+
   const text = message.value.trim();
   return 'https://wa.me/' + digits + (text ? '?text=' + encodeURIComponent(text) : '');
 }return `https://t.me/+${digits}`}if(mode==='username'){const username=value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_]{5,32}$/.test(username))throw Error('Укажите корректное имя Telegram: 5–32 символа, латиница, цифры или _.');return `https://t.me/${username}`}let url;try{url=new URL(value.trim())}catch{throw Error('Вставьте полную ссылку, начинающуюся с https://t.me/')}if(url.protocol!=='https:'||!['t.me','www.t.me','telegram.me'].includes(url.hostname))throw Error('Поддерживаются ссылки Telegram с домена t.me.');return url.href}
-form.addEventListener('submit',event=>{event.preventDefault();error.hidden=true;qr.replaceChildren();downloadQr.hidden=true;shareText.textContent='';try{currentLink=buildLink(input.value);resultLink.textContent=currentLink;openLink.href=currentLink;const text=message.value.trim();shareText.textContent=text && messenger.value !== 'whatsapp'?`${text} ${currentLink}`:'';result.hidden=false;if(window.QRCode){new QRCode(qr,{text:currentLink,width:144,height:144});setTimeout(()=>{const canvas=qr.querySelector('canvas');if(canvas){downloadQr.href=canvas.toDataURL('image/png');downloadQr.hidden=false}},100)}result.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){error.textContent=e.message;error.hidden=false;input.focus()}});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  error.hidden = true;
+  result.hidden = true;
+  try {
+    currentLink = buildLink(input.value);
+  } catch (e) {
+    error.textContent = e.message;
+    error.hidden = false;
+    input.focus();
+    return;
+  }
+  resultLink.textContent = currentLink;
+  openLink.href = currentLink;
+  const text = message.value.trim();
+  shareText.textContent = text && messenger.value !== 'whatsapp' ? text + ' ' + currentLink : '';
+  result.hidden = false;
+  qr.replaceChildren();
+  downloadQr.hidden = true;
+  try {
+    new QRCode(qr, { text: currentLink, width: 192, height: 192, correctLevel: QRCode.CorrectLevel.M });
+    const canvas = qr.querySelector('canvas');
+    const png = document.createElement('canvas');
+    png.width = png.height = 240;
+    const ctx = png.getContext('2d');
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 240, 240);
+    ctx.drawImage(canvas, 24, 24);
+    downloadQr.href = png.toDataURL('image/png');
+    downloadQr.hidden = false;
+  } catch {
+    qr.textContent = 'QR-код создать не удалось. Можно открыть или скопировать ссылку выше. Для длинного сообщения попробуйте сократить текст.';
+  }
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
 copyButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentLink);copyButton.textContent='Скопировано'}catch{copyButton.textContent='Не удалось скопировать'}setTimeout(()=>copyButton.textContent='Скопировать',1800)});
 message.addEventListener('input', () => {
   if (messenger.value === 'whatsapp') result.hidden = true;
