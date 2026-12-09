@@ -11,7 +11,7 @@ function walk(dir) {
     if (ignored.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.isFile() && entry.name.endsWith('.js')) files.push(path.relative(root, full));
+    else if (entry.isFile() && entry.name.endsWith('.js') && !entry.name.endsWith('.tpl.js')) files.push(path.relative(root, full));
   }
 }
 walk(root);

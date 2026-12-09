@@ -5,23 +5,18 @@
   "About",
   "Skills"
  ],
- "topbar": {
-  "resume": "Resume",
-  "contact": "Contact"
- },
  "hero": {
   "label": "PROFILE / 2026",
   "name": "Connecting<br/><span class=\"eg-q9p__accent-blue\">sales</span>, product<br/>and <span class=\"eg-q9p__accent-green\">AI.</span>",
-  "desc": "Key Account Manager. I help B2B products take root in real business and deliver measurable results.",
-  "btn1": "Discuss a project",
-  "btn2": "View resume",
-  "loc": "Saint Petersburg · office / hybrid / remote",
+  "desc": "I develop B2B accounts and help teams adopt new products. I explore how AI can support specialists in their everyday work.",
+  "btn1": "Explore skills",
+  "loc": "Saint Petersburg",
   "alt": "Evgenii Glushenkov",
   "badges": [
-   "SALES MANAGER",
-   "SENIOR KAM",
-   "PROJECT MANAGER",
-   "AI ADOPTION & DIGITAL OPERATIONS MANAGER"
+   "AI Adoption",
+   "Project delivery",
+   "Key accounts & sales",
+   "B2B SaaS"
   ]
  },
  "about": {
@@ -66,7 +61,6 @@
  },
  "skills": {
   "eyebrow": "HOW I HELP",
-  "title": "I make the product work.",
   "intro": "I don't stop at selling. I dig into the client's context, build the process and help the team reach the result.",
   "pillars": [
    {
@@ -133,16 +127,7 @@
    }
   ]
  },
- "contact": {
-  "eyebrow": "READY TO TALK",
-  "title": "Let's <em>talk.</em>",
-  "text": "About key accounts, experience, B2B product growth and AI adoption — I will share implemented projects, cases and the kind of teams that need to move faster.",
-  "labels": [
-   "Phone",
-   "Email",
-   "Telegram"
-  ]
- },
+ "contact": {},
  "footer": [
   "© Evgenii Glushenkov",
   "B2B · SaaS · AI · Automotive"

@@ -41,7 +41,7 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="skills-view.css">
 <style>.eg-q9p__pillars{grid-template-columns:repeat(2,1fr)}.eg-q9p__pillar{min-height:300px}.eg-q9p__chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.eg-q9p__chips li{border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.7);color:var(--text)}.eg-q9p__pillar-note{font-size:13.5px}@media (max-width:640px){.eg-q9p__pillars{grid-template-columns:1fr}.eg-q9p__pillar{min-height:auto}}</style>
 </head>
 <body>
@@ -60,29 +60,23 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       <a href="index.html" class="eg-q9p__lang--active">РУ</a><span class="eg-q9p__lang-sep">/</span><a href="en.html">EN</a><span class="eg-q9p__lang-sep" hidden>/</span><a href="zh.html" hidden>中文</a>
     </div>
   </div>
-  <div class="eg-q9p__topbar-actions">
-    <a href="resume.html" class="eg-q9p__btn eg-q9p__btn--ghost eg-q9p__btn--sm">Резюме</a>
-    <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary eg-q9p__btn--sm">Связаться</a>
-  </div>
+
 </header>
 
 <div class="eg-q9p__hero">
   <div class="eg-q9p__hero-content">
     <div class="eg-q9p__hero-label">ПРОФИЛЬ / 2026</div>
     <h1 class="eg-q9p__hero-name" id="eg-q9p-hero-name">Соединяю<br><span class="eg-q9p__accent-blue">продажи</span>, продукт<br>и <span class="eg-q9p__accent-green">AI.</span></h1>
-    <p class="eg-q9p__hero-desc">Менеджер по работе с ключевыми клиентами. Помогаю B2B-продуктам внедряться в реальный бизнес и приносить измеримый результат.</p>
-    <div class="eg-q9p__hero-buttons">
-      <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary">Обсудить задачу</a>
-      <a href="resume.html" class="eg-q9p__btn eg-q9p__btn--ghost">Смотреть резюме</a>
-    </div>
-    <div class="eg-q9p__hero-loc">Санкт-Петербург · офис / гибрид / удалённо</div>
+    <p class="eg-q9p__hero-desc">Развиваю ключевых B2B-клиентов и внедряю продукты в работу команд. Изучаю, где ИИ помогает специалисту быстрее решать повседневные задачи.</p>
+    <div class="eg-q9p__hero-buttons"><a class="eg-q9p__btn eg-q9p__btn--primary" href="#ai">Посмотреть навыки</a></div>
+    <div class="eg-q9p__hero-loc">Санкт-Петербург</div>
   </div>
   <div class="eg-q9p__hero-photo">
     <img src="avatar_new_portrait.jpg" alt="Евгений Глушенков">
     <div class="eg-q9p__hero-ticker" role="group" aria-label="Направления">
       <div class="eg-q9p__ticker-track">
-        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
-        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
+        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI Adoption</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">Проектная работа</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">КАМ и продажи</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
+        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI Adoption</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">Проектная работа</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">КАМ и продажи</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
       </div>
     </div>
   </div>
@@ -102,27 +96,40 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     <div class="eg-q9p__personal-card eg-q9p__personal-card--pink"><div class="eg-q9p__personal-num">3 500+</div><p class="eg-q9p__personal-label">пользователей и сотрудников обучено</p></div>
     <div class="eg-q9p__personal-card eg-q9p__personal-card--purple"><div class="eg-q9p__personal-num">250+</div><p class="eg-q9p__personal-label">дилерских центров и партнёров в портфеле</p></div>
   </div>
-  <div class="eg-q9p__roles-list">
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--blue">01</div><div class="eg-q9p__roles-title">SENIOR KAM</div><div class="eg-q9p__roles-desc">5 лет в Авито вёл B2B-клиентов через весь цикл — от переговоров с C-level до крупнейших контрактов компании и устойчивого роста показателей. Превращаю точечные сделки в долгосрочные партнёрства: формирую и защищаю бюджеты, удерживаю и развиваю портфель клиентов.</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--purple">02</div><div class="eg-q9p__roles-title">PROJECT MANAGER</div><div class="eg-q9p__roles-desc">Внедрение и масштабирование продукта в сети клиентов — от процессов до обучения пользователей. Выступал фича-лидом: продуктовые интервью, исследования, формирование требований в roadmap.</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--red">03</div><div class="eg-q9p__roles-title">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div><div class="eg-q9p__roles-desc">Внедрение AI-инструментов и цифровизация процессов — от онбординга до автоматизации бизнеса. Самостоятельно построил цифровой контур бизнеса без ИТ-команды: сайт, CRM, документооборот. Работаю с Claude, Perplexity, GigaChat, Алиса AI.</div></div>
-  </div>
 </section>
 
-<section class="eg-q9p__section" aria-labelledby="eg-skills-title" id="eg-skills">
-  <div class="eg-q9p__section-head">
-    <div class="eg-q9p__section-eyebrow">ЧЕМ ПОЛЕЗЕН</div>
-    <h2 class="eg-q9p__section-title" id="eg-skills-title">Делаю так, чтобы продукт работал.</h2>
-  </div>
-  <div class="eg-q9p__intro"><div></div>
-    <p class="eg-q9p__intro-text">Не ограничиваюсь продажей. Разбираюсь в контексте клиента, выстраиваю процесс и помогаю команде дойти до результата.</p>
-  </div>
-  <div class="eg-q9p__pillars">
-    <article class="eg-q9p__pillar eg-q9p__pillar--blue"><div class="eg-q9p__pillar-num">01</div><div><h3 class="eg-q9p__pillar-title">KAM и продажи</h3><p class="eg-q9p__pillar-desc">Управление ключевыми клиентами (KAM), B2B-продажи, upsell и cross-sell, переговоры с собственниками и C-level, бюджеты, удержание и работа с оттоком.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--green"><div class="eg-q9p__pillar-num">02</div><div><h3 class="eg-q9p__pillar-title">Проекты и внедрение</h3><p class="eg-q9p__pillar-desc">Внедрение B2B SaaS и рост использования продукта, запуск и масштабирование на сеть филиалов, процессы, обучение и онбординг, работа без прямого подчинения.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--pink"><div class="eg-q9p__pillar-num">03</div><div><h3 class="eg-q9p__pillar-title">AI Adoption</h3><p class="eg-q9p__pillar-desc">AI-ассистенты, агенты и навыки в работе, промпты, автоматизация рутины (Google Таблицы, Telegram-боты), база знаний, no-code.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--purple"><div class="eg-q9p__pillar-num">04</div><div><h3 class="eg-q9p__pillar-title">Инструменты</h3><ul class="eg-q9p__chips"><li>Bitrix24</li><li>Jira</li><li>Confluence</li><li>Redash</li><li>1С</li><li>Excel</li><li>Google Workspace</li><li>Miro</li><li>Zoom</li><li>Teams</li><li>Claude</li><li>Perplexity</li><li>GigaChat</li><li>Алиса AI</li><li>Telegram-боты</li></ul><p class="eg-q9p__pillar-desc eg-q9p__pillar-note">Базовый уровень: Tableau, Power BI, Яндекс Метрика, Google Analytics.</p></div></article>
-  </div>
+<section class="eg-q9p__section" id="eg-skills" aria-labelledby="eg-skills-title">
+  <div class="eg-q9p__section-eyebrow">Практика</div>
+  <h2 class="eg-q9p__section-title" id="eg-skills-title">Как я работаю</h2>
+  <nav class="skill-switch" aria-labelledby="eg-skills-title">
+      <a href="#ai" data-skill="ai">AI Adoption</a>
+      <a href="#pm" data-skill="pm">Проектная работа</a>
+      <a href="#kam" data-skill="kam">КАМ и продажи</a>
+  </nav>
+  <section id="ai" class="skill-panel" aria-labelledby="ai-title">
+    <h3 id="ai-title">AI Adoption</h3>
+    <div class="skill-grid">
+      <article><h4>Мой путь</h4><p>В Автохабе я тестировал внутреннего ИИ-ассистента и передавал команде продукта обратную связь. Этот опыт научил меня начинать с задачи пользователя и выяснять, на каком шаге ему нужна помощь.</p></article>
+      <article><h4>Как подхожу к внедрению</h4><p>Базу знаний и Telegram-бота я создавал для коллег, чтобы нужную инструкцию можно было отправить одной командой. При работе с ИИ использую тот же принцип: описываю задачу, собираю примеры и проверяю, сможет ли коллега применить результат.</p></article>
+      <article><h4>Что изучаю сейчас</h4><p>Хочу применять ИИ для подготовки к встречам с клиентами. Проверяю, как ассистент извлекает факты из материалов, показывает источник вывода и помогает сформулировать вопросы. Критерии для меня — время подготовки и точность фактов.</p></article>
+    </div>
+  </section>
+  <section id="pm" class="skill-panel" aria-labelledby="pm-title">
+    <h3 id="pm-title">Проектная работа</h3>
+    <div class="skill-grid">
+      <article><h4>Разобрать процесс</h4><p>В «Рольфе» я изучил, как байеры ищут и оценивают автомобили. Вместе с руководителями команд мы выбрали сценарии для пилота. Позже Автохаб интегрировали во внутреннюю DMS клиента.</p></article>
+      <article><h4>Масштабировать внедрение</h4><p>При расширении дилерской группы с одного до 43 центров мы с поддержкой и клиентскими менеджерами согласовали порядок запуска. Срок подключения центра сократился с 14 до 5 рабочих дней.</p></article>
+      <article><h4>Довести опыт до продукта</h4><p>Собираю обратную связь пользователей, описываю задачу и согласую приоритет с продуктовой командой. В Автохабе я передал 98 инициатив, из которых 18 были реализованы.</p></article>
+    </div>
+  </section>
+  <section id="kam" class="skill-panel" aria-labelledby="kam-title">
+    <h3 id="kam-title">КАМ и продажи</h3>
+    <div class="skill-grid">
+      <article><h4>Разобраться в бизнесе клиента</h4><p>Я начинал с портфеля из 250+ дилерских центров, затем перешёл к крупным клиентам. На встречах с собственниками и руководителями разбираю, как команда использует продукт и какой результат хочет получить.</p></article>
+      <article><h4>Удержать и развить портфель</h4><p>Перед обсуждением бюджета показывал клиентам, какие функции уже оплачены, как их используют и где есть резерв. За время моей работы годовой отток снизился с 12% до 4%.</p></article>
+      <article><h4>Применить опыт в Услугах</h4><p>Следующее направление моего развития — Авито Услуги. Хочу связывать продвижение с экономикой исполнителя: от обращения и загрузки команды до выполненного заказа и решения о бюджете.</p></article>
+    </div>
+  </section>
 </section>
 
 <section class="eg-q9p__section" aria-labelledby="eg-results-label">
@@ -137,21 +144,11 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   </div>
 </section>
 
-<section class="eg-q9p__contact" aria-labelledby="eg-contact-title" id="eg-contact">
-  <div class="eg-q9p__contact-eyebrow">ГОТОВ К ДИАЛОГУ</div>
-  <h2 class="eg-q9p__contact-title" id="eg-contact-title">Давайте <em>поговорим.</em></h2>
-  <p class="eg-q9p__contact-text">О ключевых клиентах, опыте, развитии B2B-продукта и внедрении ИИ — расскажу о реализованных проектах, кейсах и командах, которым нужно двигаться быстрее.</p>
-  <div class="eg-q9p__contact-links">
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--blue" href="#eg-contact" role="button" data-eg-contact="phone"><div class="eg-q9p__contact-label">Телефон</div><div class="eg-q9p__contact-value eg-veil">+7 (000) 000-00-00</div><div class="eg-hint">Нажмите, чтобы показать</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--green" href="#eg-contact" role="button" data-eg-contact="email"><div class="eg-q9p__contact-label">Email</div><div class="eg-q9p__contact-value eg-veil">xxxxxxxxxxxx@xxxx.xx</div><div class="eg-hint">Нажмите, чтобы показать</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--pink" href="#eg-contact" role="button" data-eg-contact="telegram"><div class="eg-q9p__contact-label">Telegram</div><div class="eg-q9p__contact-value eg-veil">@xxxxxxxxxxxxxxx</div><div class="eg-hint">Нажмите, чтобы показать</div></a>
-  </div>
-  <footer class="eg-q9p__footer"><div>© Евгений Глушенков</div><div>B2B · SaaS · AI · Automotive</div></footer>
-</section>
+<footer class="eg-q9p__footer"><div>© Евгений Глушенков</div><div>B2B · SaaS · AI · Automotive</div></footer>
 
 </div>
 </section>
-<script src="protect.js" defer></script>
+<script src="skills-view.js" defer></script>
 <script src="spotlight.js" defer></script>
 <script src="langs.js?v=20261028" defer></script>
 <script src="landing.js" data-src="landing-data.json"></script>

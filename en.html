@@ -41,7 +41,7 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="skills-view.css">
 <style>.eg-q9p__pillars{grid-template-columns:repeat(2,1fr)}.eg-q9p__pillar{min-height:300px}.eg-q9p__chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.eg-q9p__chips li{border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.7);color:var(--text)}.eg-q9p__pillar-note{font-size:13.5px}@media (max-width:640px){.eg-q9p__pillars{grid-template-columns:1fr}.eg-q9p__pillar{min-height:auto}}.eg-q9p__topbar-actions a[href^="resume-"]{background:#e11d2e;border-color:#e11d2e;color:#fff}.eg-q9p__topbar-actions a[href^="resume-"]:hover{background:#b3121f;border-color:#b3121f;color:#fff}</style>
 </head>
 <body>
@@ -60,29 +60,23 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       <a href="index.html">РУ</a><span class="eg-q9p__lang-sep">/</span><a href="en.html" class="eg-q9p__lang--active">EN</a><span class="eg-q9p__lang-sep" hidden>/</span><a href="zh.html" hidden>中文</a>
     </div>
   </div>
-  <div class="eg-q9p__topbar-actions">
-    <a href="resume-en.html" class="eg-q9p__btn eg-q9p__btn--ghost eg-q9p__btn--sm">Resume</a>
-    <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary eg-q9p__btn--sm">Contact</a>
-  </div>
+
 </header>
 
 <div class="eg-q9p__hero">
   <div class="eg-q9p__hero-content">
     <div class="eg-q9p__hero-label">PROFILE / 2026</div>
     <h1 class="eg-q9p__hero-name" id="eg-q9p-hero-name">Connecting<br><span class="eg-q9p__accent-blue">sales</span>, product<br>and <span class="eg-q9p__accent-green">AI.</span></h1>
-    <p class="eg-q9p__hero-desc">Key Account Manager. I help B2B products take root in real business and deliver measurable results.</p>
-    <div class="eg-q9p__hero-buttons">
-      <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary">Discuss a project</a>
-      <a href="resume-en.html" class="eg-q9p__btn eg-q9p__btn--ghost">View resume</a>
-    </div>
-    <div class="eg-q9p__hero-loc">Saint Petersburg · office / hybrid / remote</div>
+    <p class="eg-q9p__hero-desc">I develop B2B accounts and help teams adopt new products. I explore how AI can support specialists in their everyday work.</p>
+    <div class="eg-q9p__hero-buttons"><a class="eg-q9p__btn eg-q9p__btn--primary" href="#ai">Explore skills</a></div>
+    <div class="eg-q9p__hero-loc">Saint Petersburg</div>
   </div>
   <div class="eg-q9p__hero-photo">
     <img src="avatar_new_portrait.jpg" alt="Evgenii Glushenkov">
     <div class="eg-q9p__hero-ticker" role="group" aria-label="Roles">
       <div class="eg-q9p__ticker-track">
-        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
-        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
+        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI Adoption</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">Project delivery</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">Key accounts &amp; sales</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
+        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI Adoption</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">Project delivery</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">Key accounts &amp; sales</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
       </div>
     </div>
   </div>
@@ -102,27 +96,40 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     <div class="eg-q9p__personal-card eg-q9p__personal-card--pink"><div class="eg-q9p__personal-num">3 500+</div><p class="eg-q9p__personal-label">users and employees trained</p></div>
     <div class="eg-q9p__personal-card eg-q9p__personal-card--purple"><div class="eg-q9p__personal-num">250+</div><p class="eg-q9p__personal-label">dealer centers and partners in portfolio</p></div>
   </div>
-  <div class="eg-q9p__roles-list">
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--blue">01</div><div class="eg-q9p__roles-title">SENIOR KAM</div><div class="eg-q9p__roles-desc">For 5 years at Avito I managed B2B clients through the full cycle — from C-level negotiations to the company's largest contracts and sustained growth. I turn one-off deals into long-term partnerships: I build and defend budgets, retain and grow the client portfolio.</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--purple">02</div><div class="eg-q9p__roles-title">PROJECT MANAGER</div><div class="eg-q9p__roles-desc">Implementing and scaling a product across client networks — from processes to user training. Acted as feature lead: product interviews, research, turning requirements into the roadmap.</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--red">03</div><div class="eg-q9p__roles-title">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div><div class="eg-q9p__roles-desc">Rolling out AI tools and digitalizing processes — from onboarding to business automation. Built a digital business setup without an IT team: website, CRM, document flow. I work with Claude, Perplexity, GigaChat, Alisa AI.</div></div>
-  </div>
 </section>
 
-<section class="eg-q9p__section" aria-labelledby="eg-skills-title" id="eg-skills">
-  <div class="eg-q9p__section-head">
-    <div class="eg-q9p__section-eyebrow">HOW I HELP</div>
-    <h2 class="eg-q9p__section-title" id="eg-skills-title">I make the product work.</h2>
-  </div>
-  <div class="eg-q9p__intro"><div></div>
-    <p class="eg-q9p__intro-text">I don't stop at selling. I dig into the client's context, build the process and help the team reach the result.</p>
-  </div>
-  <div class="eg-q9p__pillars">
-    <article class="eg-q9p__pillar eg-q9p__pillar--blue"><div class="eg-q9p__pillar-num">01</div><div><h3 class="eg-q9p__pillar-title">KAM & sales</h3><p class="eg-q9p__pillar-desc">Key account management (KAM), B2B sales, upsell and cross-sell, negotiations with owners and C-level, budgets, retention and churn management.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--green"><div class="eg-q9p__pillar-num">02</div><div><h3 class="eg-q9p__pillar-title">Projects & implementation</h3><p class="eg-q9p__pillar-desc">B2B SaaS implementation and product usage growth, launch and scaling across a branch network, processes, training and onboarding, leading teams without direct authority.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--pink"><div class="eg-q9p__pillar-num">03</div><div><h3 class="eg-q9p__pillar-title">AI Adoption</h3><p class="eg-q9p__pillar-desc">AI assistants, agents and skills in daily work, prompts, routine automation (Google Sheets, Telegram bots), knowledge base, no-code.</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--purple"><div class="eg-q9p__pillar-num">04</div><div><h3 class="eg-q9p__pillar-title">Tools</h3><ul class="eg-q9p__chips"><li>Bitrix24</li><li>Jira</li><li>Confluence</li><li>Redash</li><li>1C</li><li>Excel</li><li>Google Workspace</li><li>Miro</li><li>Zoom</li><li>Teams</li><li>Claude</li><li>Perplexity</li><li>GigaChat</li><li>Alisa AI</li><li>Telegram bots</li></ul><p class="eg-q9p__pillar-desc eg-q9p__pillar-note">Basic level: Tableau, Power BI, Yandex Metrica, Google Analytics.</p></div></article>
-  </div>
+<section class="eg-q9p__section" id="eg-skills" aria-labelledby="eg-skills-title">
+  <div class="eg-q9p__section-eyebrow">Practice</div>
+  <h2 class="eg-q9p__section-title" id="eg-skills-title">How I work</h2>
+  <nav class="skill-switch" aria-labelledby="eg-skills-title">
+      <a href="#ai" data-skill="ai">AI Adoption</a>
+      <a href="#pm" data-skill="pm">Project delivery</a>
+      <a href="#kam" data-skill="kam">Key accounts & sales</a>
+  </nav>
+  <section id="ai" class="skill-panel" aria-labelledby="ai-title">
+    <h3 id="ai-title">AI Adoption</h3>
+    <div class="skill-grid">
+      <article><h4>My path</h4><p>At AutoHub I tested an internal AI assistant and shared feedback with the product team. I start with a user’s workflow and identify where assistance would save effort.</p></article>
+      <article><h4>Adoption in practice</h4><p>I built a knowledge base and a Telegram bot so colleagues could share an instruction with one command. I use the same approach with AI: define the task, collect examples and test whether a colleague can use the result.</p></article>
+      <article><h4>What I’m exploring</h4><p>I’m exploring AI for account meeting preparation. I look at how an assistant extracts facts, cites sources and suggests questions. I judge the result by accuracy and preparation time.</p></article>
+    </div>
+  </section>
+  <section id="pm" class="skill-panel" aria-labelledby="pm-title">
+    <h3 id="pm-title">Project delivery</h3>
+    <div class="skill-grid">
+      <article><h4>Map the workflow</h4><p>At ROLF, I studied how buyers found and valued cars. We agreed on pilot scenarios with team leads. AutoHub was later integrated into the client’s dealer management system.</p></article>
+      <article><h4>Scale a rollout</h4><p>As a dealer group expanded from one to 43 locations, support and account teams standardised onboarding. Launch time fell from 14 to five working days per location.</p></article>
+      <article><h4>Turn feedback into improvements</h4><p>I submitted 98 customer initiatives to the AutoHub product team. Eighteen were implemented.</p></article>
+    </div>
+  </section>
+  <section id="kam" class="skill-panel" aria-labelledby="kam-title">
+    <h3 id="kam-title">Key accounts & sales</h3>
+    <div class="skill-grid">
+      <article><h4>Understand the account</h4><p>I started with a portfolio of over 250 dealerships and later focused on enterprise accounts. I work with owners and team leads to understand adoption and business goals.</p></article>
+      <article><h4>Retention and growth</h4><p>Before budget reviews I showed clients which paid features were underused and where they could gain value. Annual churn fell from 12% to 4% during my tenure.</p></article>
+      <article><h4>My next focus</h4><p>At Avito Services I want to connect promotion with each provider’s economics, from enquiries and team capacity to completed orders and budget decisions.</p></article>
+    </div>
+  </section>
 </section>
 
 <section class="eg-q9p__section" aria-labelledby="eg-results-label">
@@ -137,21 +144,11 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   </div>
 </section>
 
-<section class="eg-q9p__contact" aria-labelledby="eg-contact-title" id="eg-contact">
-  <div class="eg-q9p__contact-eyebrow">READY TO TALK</div>
-  <h2 class="eg-q9p__contact-title" id="eg-contact-title">Let's <em>talk.</em></h2>
-  <p class="eg-q9p__contact-text">About key accounts, experience, B2B product growth and AI adoption — I will share implemented projects, cases and the kind of teams that need to move faster.</p>
-  <div class="eg-q9p__contact-links">
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--blue" href="#eg-contact" role="button" data-eg-contact="phone"><div class="eg-q9p__contact-label">Phone</div><div class="eg-q9p__contact-value eg-veil">+7 (000) 000-00-00</div><div class="eg-hint">Click to reveal</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--green" href="#eg-contact" role="button" data-eg-contact="email"><div class="eg-q9p__contact-label">Email</div><div class="eg-q9p__contact-value eg-veil">xxxxxxxxxxxx@xxxx.xx</div><div class="eg-hint">Click to reveal</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--pink" href="#eg-contact" role="button" data-eg-contact="telegram"><div class="eg-q9p__contact-label">Telegram</div><div class="eg-q9p__contact-value eg-veil">@xxxxxxxxxxxxxxx</div><div class="eg-hint">Click to reveal</div></a>
-  </div>
-  <footer class="eg-q9p__footer"><div>© Evgenii Glushenkov</div><div>B2B · SaaS · AI · Automotive</div></footer>
-</section>
+<footer class="eg-q9p__footer"><div>© Evgenii Glushenkov</div><div>B2B · SaaS · AI · Automotive</div></footer>
 
 </div>
 </section>
-<script src="protect.js" defer></script>
+<script src="skills-view.js" defer></script>
 <script src="spotlight.js" defer></script>
 <script src="langs.js?v=20261028" defer></script>
 <script src="landing.js" data-src="landing-data.en.json"></script>

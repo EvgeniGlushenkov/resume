@@ -41,7 +41,7 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="skills-view.css">
 <style>.eg-q9p__pillars{grid-template-columns:repeat(2,1fr)}.eg-q9p__pillar{min-height:300px}.eg-q9p__chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.eg-q9p__chips li{border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.7);color:var(--text)}.eg-q9p__pillar-note{font-size:13.5px}@media (max-width:640px){.eg-q9p__pillars{grid-template-columns:1fr}.eg-q9p__pillar{min-height:auto}}.eg-q9p__topbar-actions a[href^="resume-"]{background:#e11d2e;border-color:#e11d2e;color:#fff}.eg-q9p__topbar-actions a[href^="resume-"]:hover{background:#b3121f;border-color:#b3121f;color:#fff}.eg-q9p{--font-head:'Manrope','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}</style>
 </head>
 <body>
@@ -60,29 +60,23 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
       <a href="index.html">РУ</a><span class="eg-q9p__lang-sep">/</span><a href="en.html">EN</a><span class="eg-q9p__lang-sep" hidden>/</span><a href="zh.html" hidden class="eg-q9p__lang--active">中文</a>
     </div>
   </div>
-  <div class="eg-q9p__topbar-actions">
-    <a href="resume-zh.html" class="eg-q9p__btn eg-q9p__btn--ghost eg-q9p__btn--sm">简历</a>
-    <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary eg-q9p__btn--sm">联系我</a>
-  </div>
+
 </header>
 
 <div class="eg-q9p__hero">
   <div class="eg-q9p__hero-content">
     <div class="eg-q9p__hero-label">个人简介 / 2026</div>
     <h1 class="eg-q9p__hero-name" id="eg-q9p-hero-name">连接<br><span class="eg-q9p__accent-blue">销售</span>、产品<br>与<span class="eg-q9p__accent-green">AI。</span></h1>
-    <p class="eg-q9p__hero-desc">大客户经理。帮助 B2B 产品真正落地到实际业务中，并带来可衡量的成果。</p>
-    <div class="eg-q9p__hero-buttons">
-      <a href="#eg-contact" class="eg-q9p__btn eg-q9p__btn--primary">洽谈项目</a>
-      <a href="resume-zh.html" class="eg-q9p__btn eg-q9p__btn--ghost">查看简历</a>
-    </div>
-    <div class="eg-q9p__hero-loc">圣彼得堡 · 办公室 / 混合 / 远程</div>
+    <p class="eg-q9p__hero-desc">我负责发展 B2B 重点客户，帮助团队采用新产品，并持续研究人工智能如何支持日常工作。</p>
+    <div class="eg-q9p__hero-buttons"><a class="eg-q9p__btn eg-q9p__btn--primary" href="#ai">查看技能</a></div>
+    <div class="eg-q9p__hero-loc">圣彼得堡</div>
   </div>
   <div class="eg-q9p__hero-photo">
     <img src="avatar_new_portrait.jpg" alt="叶夫根尼·格卢申科夫">
     <div class="eg-q9p__hero-ticker" role="group" aria-label="方向">
       <div class="eg-q9p__ticker-track">
-        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
-        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">SALES MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">SENIOR KAM</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">PROJECT MANAGER</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div></div>
+        <div class="eg-q9p__ticker-set"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI 应用</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">项目实施</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">重点客户与销售</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
+        <div class="eg-q9p__ticker-set" aria-hidden="true"><div class="eg-q9p__hero-badge eg-q9p__hero-badge--green">AI 应用</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--blue">项目实施</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--purple">重点客户与销售</div><div class="eg-q9p__hero-badge eg-q9p__hero-badge--red">B2B SaaS</div></div>
       </div>
     </div>
   </div>
@@ -102,27 +96,40 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     <div class="eg-q9p__personal-card eg-q9p__personal-card--pink"><div class="eg-q9p__personal-num">3 500+</div><p class="eg-q9p__personal-label">名用户和员工接受培训</p></div>
     <div class="eg-q9p__personal-card eg-q9p__personal-card--purple"><div class="eg-q9p__personal-num">250+</div><p class="eg-q9p__personal-label">家经销商中心与合作伙伴</p></div>
   </div>
-  <div class="eg-q9p__roles-list">
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--blue">01</div><div class="eg-q9p__roles-title">SENIOR KAM</div><div class="eg-q9p__roles-desc">在 Avito 的 5 年间，我全程负责 B2B 客户——从与高管层的谈判到公司最大的合同，并实现业绩持续增长。我把一次性交易转化为长期合作：制定并捍卫预算，维护并拓展客户组合。</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--purple">02</div><div class="eg-q9p__roles-title">PROJECT MANAGER</div><div class="eg-q9p__roles-desc">在客户网络中落地并推广产品——从流程到用户培训。担任功能负责人：产品访谈、调研，并把需求纳入产品路线图。</div></div>
-    <div class="eg-q9p__roles-item"><div class="eg-q9p__roles-num eg-q9p__roles-num--red">03</div><div class="eg-q9p__roles-title">AI ADOPTION &amp; DIGITAL OPERATIONS MANAGER</div><div class="eg-q9p__roles-desc">推广 AI 工具并推进流程数字化——从新人引导到业务自动化。无需 IT 团队，独立搭建了业务数字化体系：网站、CRM、文档流转。日常使用 Claude、Perplexity、GigaChat、Alisa AI。</div></div>
-  </div>
 </section>
 
-<section class="eg-q9p__section" aria-labelledby="eg-skills-title" id="eg-skills">
-  <div class="eg-q9p__section-head">
-    <div class="eg-q9p__section-eyebrow">我的价值</div>
-    <h2 class="eg-q9p__section-title" id="eg-skills-title">让产品真正跑起来。</h2>
-  </div>
-  <div class="eg-q9p__intro"><div></div>
-    <p class="eg-q9p__intro-text">我不止于销售。我会深入了解客户情境，搭建流程，帮助团队达成结果。</p>
-  </div>
-  <div class="eg-q9p__pillars">
-    <article class="eg-q9p__pillar eg-q9p__pillar--blue"><div class="eg-q9p__pillar-num">01</div><div><h3 class="eg-q9p__pillar-title">大客户与销售</h3><p class="eg-q9p__pillar-desc">大客户管理（KAM）、B2B 销售、增购与交叉销售、与企业主和高管层谈判、预算、客户留存与流失管理。</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--green"><div class="eg-q9p__pillar-num">02</div><div><h3 class="eg-q9p__pillar-title">项目与落地</h3><p class="eg-q9p__pillar-desc">B2B SaaS 落地与产品使用率提升、向分支网络上线与规模化、流程、培训与新手引导、无直接管理权的团队协调。</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--pink"><div class="eg-q9p__pillar-num">03</div><div><h3 class="eg-q9p__pillar-title">AI 落地</h3><p class="eg-q9p__pillar-desc">日常工作中的 AI 助手、智能体与技能、提示词、日常事务自动化（Google 表格、Telegram 机器人）、知识库、无代码。</p></div></article>
-    <article class="eg-q9p__pillar eg-q9p__pillar--purple"><div class="eg-q9p__pillar-num">04</div><div><h3 class="eg-q9p__pillar-title">工具</h3><ul class="eg-q9p__chips"><li>Bitrix24</li><li>Jira</li><li>Confluence</li><li>Redash</li><li>1C</li><li>Excel</li><li>Google Workspace</li><li>Miro</li><li>Zoom</li><li>Teams</li><li>Claude</li><li>Perplexity</li><li>GigaChat</li><li>Alisa AI</li><li>Telegram 机器人</li></ul><p class="eg-q9p__pillar-desc eg-q9p__pillar-note">基础水平：Tableau、Power BI、Yandex Metrica、Google Analytics。</p></div></article>
-  </div>
+<section class="eg-q9p__section" id="eg-skills" aria-labelledby="eg-skills-title">
+  <div class="eg-q9p__section-eyebrow">实践</div>
+  <h2 class="eg-q9p__section-title" id="eg-skills-title">我的工作方法</h2>
+  <nav class="skill-switch" aria-labelledby="eg-skills-title">
+      <a href="#ai" data-skill="ai">AI 应用</a>
+      <a href="#pm" data-skill="pm">项目实施</a>
+      <a href="#kam" data-skill="kam">重点客户与销售</a>
+  </nav>
+  <section id="ai" class="skill-panel" aria-labelledby="ai-title">
+    <h3 id="ai-title">AI 应用</h3>
+    <div class="skill-grid">
+      <article><h4>我的经历</h4><p>在 AutoHub，我测试了内部 AI 助手，并向产品团队反馈实际使用中遇到的问题。</p></article>
+      <article><h4>应用方法</h4><p>我为同事搭建了知识库和 Telegram 机器人，让他们用一条指令就能发送操作说明。我也用这个思路验证 AI 工具：定义任务、收集示例、测试实际效果。</p></article>
+      <article><h4>正在探索</h4><p>我在探索如何用 AI 准备客户会议，重点是提取事实、标注出处和整理问题。我关注准备时间和事实准确性。</p></article>
+    </div>
+  </section>
+  <section id="pm" class="skill-panel" aria-labelledby="pm-title">
+    <h3 id="pm-title">项目实施</h3>
+    <div class="skill-grid">
+      <article><h4>梳理流程</h4><p>在 ROLF 项目中，我梳理了采购人员寻找和估价车辆的流程，与团队负责人确定试点场景。AutoHub 后来接入了客户的经销商管理系统。</p></article>
+      <article><h4>推广落地</h4><p>一家经销商集团从一个网点扩展到 43 个网点。我们与技术支持和客户团队统一了上线流程，将单个网点的上线时间从 14 个工作日缩短至 5 个。</p></article>
+      <article><h4>改进产品</h4><p>我向 AutoHub 产品团队提交了 98 项客户建议，其中 18 项已实施。</p></article>
+    </div>
+  </section>
+  <section id="kam" class="skill-panel" aria-labelledby="kam-title">
+    <h3 id="kam-title">重点客户与销售</h3>
+    <div class="skill-grid">
+      <article><h4>了解客户</h4><p>我最初负责超过 250 家经销商，随后专注于大客户。我与企业负责人讨论产品使用情况和业务目标。</p></article>
+      <article><h4>留存与增长</h4><p>预算评审前，我向客户展示已付费功能的使用情况和潜在价值。在我任职期间，年流失率从 12% 降至 4%。</p></article>
+      <article><h4>下一步</h4><p>我希望在 Avito 服务业务中，把推广投入与客户咨询、团队接单能力、已完成订单和预算决策联系起来。</p></article>
+    </div>
+  </section>
 </section>
 
 <section class="eg-q9p__section" aria-labelledby="eg-results-label">
@@ -137,21 +144,11 @@ ym(113666205, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   </div>
 </section>
 
-<section class="eg-q9p__contact" aria-labelledby="eg-contact-title" id="eg-contact">
-  <div class="eg-q9p__contact-eyebrow">期待交流</div>
-  <h2 class="eg-q9p__contact-title" id="eg-contact-title">我们<em>聊聊。</em></h2>
-  <p class="eg-q9p__contact-text">无论是大客户、经验、B2B 产品发展还是 AI 落地——我都乐意分享已完成的项目、案例，也乐于与需要加速前进的团队合作。</p>
-  <div class="eg-q9p__contact-links">
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--blue" href="#eg-contact" role="button" data-eg-contact="phone"><div class="eg-q9p__contact-label">电话</div><div class="eg-q9p__contact-value eg-veil">+7 (000) 000-00-00</div><div class="eg-hint">点击查看</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--green" href="#eg-contact" role="button" data-eg-contact="email"><div class="eg-q9p__contact-label">Email</div><div class="eg-q9p__contact-value eg-veil">xxxxxxxxxxxx@xxxx.xx</div><div class="eg-hint">点击查看</div></a>
-    <a class="eg-q9p__contact-card eg-q9p__contact-card--pink" href="#eg-contact" role="button" data-eg-contact="telegram"><div class="eg-q9p__contact-label">Telegram</div><div class="eg-q9p__contact-value eg-veil">@xxxxxxxxxxxxxxx</div><div class="eg-hint">点击查看</div></a>
-  </div>
-  <footer class="eg-q9p__footer"><div>© 叶夫根尼·格卢申科夫</div><div>B2B · SaaS · AI · Automotive</div></footer>
-</section>
+<footer class="eg-q9p__footer"><div>© 叶夫根尼·格卢申科夫</div><div>B2B · SaaS · AI · Automotive</div></footer>
 
 </div>
 </section>
-<script src="protect.js" defer></script>
+<script src="skills-view.js" defer></script>
 <script src="spotlight.js" defer></script>
 <script src="landing.js" data-src="landing-data.zh.json"></script>
 </body>
