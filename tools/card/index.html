@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Моя визитка</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><a href="../../index.html#eg-tools">← Полезные инструменты</a><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">КОНСТРУКТОР ВИЗИТКИ</p><h1>Моя <em>визитка.</em></h1><p>Заполните данные и поделитесь готовой визиткой. Адресат сможет сохранить контакт по QR-коду или файлу.</p></section>
+    <form id="card-form">
+      <label>Имя <input name="first" required autocomplete="given-name"></label>
+      <label>Фамилия <input name="last" required autocomplete="family-name"></label>
+      <label>Компания <input name="company" autocomplete="organization"></label>
+      <label>Должность <input name="role" autocomplete="organization-title"></label>
+      <label>Телефон <input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <label>Сайт <input name="site" type="url" placeholder="https://" autocomplete="url"></label>
+      <button type="submit">Создать визитку ↗</button>
+    </form>
+    <section id="result" hidden aria-live="polite">
+      <div class="card"><span class="card-accent"></span><p class="eyebrow">КОНТАКТ</p><h2 id="card-name"></h2><p id="card-role"></p><p id="card-company"></p><div id="card-details"></div></div>
+      <div class="share"><h2>Поделиться визиткой</h2><p>Покажите QR-код адресату или отправьте файл контакта.</p><div id="qr"></div><div class="actions"><a id="download" download="contact.vcf">Скачать контакт .vcf</a><button id="share" type="button">Отправить</button><button id="save-qr" type="button">Скачать QR-код</button></div><p id="status" role="status"></p></div>
+    </section>
+  </main>
+</body>
+</html>
