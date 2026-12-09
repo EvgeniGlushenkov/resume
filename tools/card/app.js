@@ -5,19 +5,24 @@ const status = document.querySelector('#status');
 let fileUrl;
 let file;
 let nfcCard;
-let photoUrl;
 
 async function preparePhoto(photo) {
   if (!photo?.size) return null;
   if (!photo.type.startsWith('image/')) throw new Error('Выберите файл изображения.');
-  const image = await createImageBitmap(photo);
+  const sourceUrl = URL.createObjectURL(photo);
+  const image = new Image();
+  try {
+    image.src = sourceUrl;
+    await image.decode();
+  } finally {
+    URL.revokeObjectURL(sourceUrl);
+  }
   const canvas = document.createElement('canvas');
   const size = 320;
   canvas.width = canvas.height = size;
   const context = canvas.getContext('2d');
   const side = Math.min(image.width, image.height);
   context.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, size, size);
-  image.close();
   return canvas.toDataURL('image/jpeg', 0.78);
 }
 
@@ -54,10 +59,8 @@ form.addEventListener('submit', async event => {
   document.querySelector('#card-role').textContent = data.role;
   document.querySelector('#card-company').textContent = data.company;
   const preview = document.querySelector('#card-photo');
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = photo ? URL.createObjectURL(data.photo) : null;
-  preview.hidden = !photoUrl;
-  if (photoUrl) preview.src = photoUrl;
+  preview.hidden = !photo;
+  if (photo) preview.src = photo;
   else preview.removeAttribute('src');
   const details = document.querySelector('#card-details');
   details.replaceChildren();
