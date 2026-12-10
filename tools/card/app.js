@@ -7,6 +7,7 @@ let file;
 let nfcCard;
 let preparedPhoto;
 const card = document.querySelector('.card');
+document.querySelector('#print-card').addEventListener('click', () => window.print());
 document.querySelectorAll('[data-design]').forEach(button => {
   if (button === card) return;
   button.addEventListener('click', () => {
