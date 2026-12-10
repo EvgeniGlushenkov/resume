@@ -6,6 +6,18 @@ let fileUrl;
 let file;
 let nfcCard;
 let preparedPhoto;
+const card = document.querySelector('.card');
+document.querySelectorAll('[data-design]').forEach(button => {
+  if (button === card) return;
+  button.addEventListener('click', () => {
+    card.dataset.design = button.dataset.design;
+    document.querySelectorAll('.design-options button').forEach(option => {
+      const selected = option === button;
+      option.classList.toggle('selected', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    });
+  });
+});
 const photoInput = form.elements.photo;
 const photoPreview = document.querySelector('#photo-preview');
 const photoError = document.querySelector('#photo-error');
