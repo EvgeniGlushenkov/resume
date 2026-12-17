@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Моя визитка</title>
   <link rel="stylesheet" href="style.css">
-  <script src="qrcode.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="qrcode.min.js?v=71e9dc0" defer></script>
+  <script src="app.js?v=71e9dc0" defer></script>
 </head>
 <body>
   <header><a href="../../index.html#eg-tools">← Полезные инструменты</a><span class="mark mark-card" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
@@ -20,7 +20,7 @@
       <label>Телефон <input name="phone" type="tel" autocomplete="tel"></label>
       <label>Email <input name="email" type="email" autocomplete="email"></label>
       <label>Сайт <input name="site" type="url" placeholder="https://" autocomplete="url"></label>
-      <label class="photo-field">Фото <input name="photo" type="file" accept="image/*"><small>Предпросмотр появится сразу. Фото добавится в файл контакта.</small><img id="photo-preview" alt="Предпросмотр фото" hidden><span id="photo-error" role="alert"></span></label>
+      <label class="photo-field">Фото <input name="photo" type="file" accept="image/*"><small>Фото войдёт в файл контакта, а его миниатюра — в QR-код.</small><img id="photo-preview" alt="Предпросмотр фото" hidden><span id="photo-error" role="alert"></span></label>
       <button type="submit">Создать визитку ↗</button>
     </form>
     <section id="result" hidden aria-live="polite">
