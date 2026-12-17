@@ -61,6 +61,49 @@ function escapeValue(value) {
   return value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, character => '\\' + character).trim();
 }
 
+function withPhoto(text, photo) {
+  const encoded = photo.split(',')[1];
+  const folded = encoded.match(/.{1,72}/g).join('\r\n ');
+  return text.replace(/END:VCARD\r\n$/, 'PHOTO;ENCODING=b;TYPE=JPEG:' + folded + '\r\nEND:VCARD\r\n');
+}
+
+// Version 40-L holds 2953 bytes. Prefer a smaller code for phone screens.
+async function qrPayload(text, photo) {
+  if (!photo) return text;
+  const image = new Image();
+  image.src = photo;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  const encoder = new TextEncoder();
+  let payload;
+  for (const size of [64, 48, 40, 32, 24]) {
+    canvas.width = canvas.height = size;
+    canvas.getContext('2d').drawImage(image, 0, 0, size, size);
+    payload = withPhoto(text, canvas.toDataURL('image/jpeg', 0.52));
+    if (encoder.encode(payload).length <= 2200) break;
+  }
+  return payload;
+}
+
+function renderQr(text) {
+  const matrix = QRCode.matrix(text, QRCode.CorrectLevel.L);
+  const canvas = document.createElement('canvas');
+  const scale = 6;
+  // Four clear modules on every side, including in the downloaded PNG.
+  canvas.width = canvas.height = (matrix.length + 8) * scale;
+  canvas.style.width = Math.min(420, canvas.width) + 'px';
+  canvas.style.height = 'auto';
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#000';
+  matrix.forEach((row, y) => row.forEach((dark, x) => {
+    if (dark) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
+  }));
+  qr.replaceChildren(canvas);
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
@@ -78,12 +121,7 @@ form.addEventListener('submit', async event => {
   }
   lines.push('END:VCARD');
   nfcCard = lines.join('\r\n') + '\r\n';
-  if (photo) {
-    const encoded = photo.split(',')[1];
-    const folded = encoded.match(/.{1,72}/g).join('\r\n ');
-    lines.splice(-1, 0, 'PHOTO;ENCODING=b;TYPE=JPEG:' + folded);
-  }
-  const vcard = lines.join('\r\n') + '\r\n';
+  const vcard = photo ? withPhoto(nfcCard, photo) : nfcCard;
   file = new File([vcard], 'contact.vcf', { type: 'text/vcard' });
   if (fileUrl) URL.revokeObjectURL(fileUrl);
   fileUrl = URL.createObjectURL(file);
@@ -106,10 +144,20 @@ form.addEventListener('submit', async event => {
   }
   qr.replaceChildren();
   status.textContent = '';
+  const saveQr = document.querySelector('#save-qr');
+  saveQr.disabled = true;
+  const currentFile = file;
   try {
-    new QRCode(qr, { text: nfcCard, width: 216, height: 216, correctLevel: QRCode.CorrectLevel.L });
-  } catch {
-    qr.textContent = 'Для этого объёма данных QR-код слишком велик. Сократите текст полей или отправьте файл контакта.';
+    const payload = await qrPayload(nfcCard, photo);
+    if (file !== currentFile) return;
+    if (new TextEncoder().encode(payload).length > 2953) throw new RangeError('QR capacity');
+    renderQr(payload);
+    saveQr.disabled = false;
+  } catch (error) {
+    if (file !== currentFile) return;
+    qr.textContent = error instanceof RangeError
+      ? 'Данные превышают предел QR-кода (2953 байта). Отправьте файл контакта.'
+      : 'Не удалось создать QR-код. Отправьте файл контакта.';
   }
   result.hidden = false;
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
