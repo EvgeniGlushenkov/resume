@@ -23,16 +23,108 @@ const photoInput = form.elements.photo;
 const photoPreview = document.querySelector('#photo-preview');
 const photoError = document.querySelector('#photo-error');
 
+function parseContact(source) {
+  const unfolded = source.replace(/\r\n?/g, '\n').replace(/\n[ \t]/g, '');
+  const match = /^BEGIN:VCARD[ \t]*\n([\s\S]*?)^END:VCARD[ \t]*$/im.exec(unfolded);
+  if (!match) throw new Error('Invalid vCard');
+  const fields = new Map();
+  for (const line of match[1].split('\n')) {
+    const colon = line.indexOf(':');
+    if (colon < 1) continue;
+    const header = line.slice(0, colon);
+    const key = header.split(';')[0].split('.').pop().toUpperCase();
+    const raw = line.slice(colon + 1).trim();
+    if (!raw) continue;
+    const rank = /[;,=]PREF(?:=1)?(?:[,;]|$)/i.test(header) ? 2 :
+      /[;,=]CELL(?:[,;]|$)/i.test(header) ? 1 : 0;
+    if (!fields.has(key) || rank > fields.get(key).rank) fields.set(key, { raw, rank });
+  }
+  const get = key => fields.get(key)?.raw || '';
+  const decode = value => value.replace(/\\([nN,;\\])/g, (_, c) => /[nN]/.test(c) ? ' ' : c).trim();
+  const parts = key => (get(key).match(/(?:\\.|[^;\\])*(?:;|$)/g) || [])
+    .map(part => decode(part.replace(/;$/, '')));
+  let [last, first] = parts('N');
+  if (!last && !first) {
+    const words = decode(get('FN')).split(/\s+/);
+    first = words.shift();
+    last = words.join(' ');
+  }
+  const values = {
+    first: first || '', last: last || '', company: parts('ORG').filter(Boolean).join(' · '),
+    role: decode(get('TITLE') || get('ROLE')),
+    phone: decode(get('TEL')).replace(/^tel:/i, ''),
+    email: decode(get('EMAIL')).replace(/^mailto:/i, ''),
+    site: decode(get('URL'))
+  };
+  if (!Object.values(values).some(Boolean) && !get('PHOTO')) throw new Error('Empty vCard');
+  return { values, photo: get('PHOTO'), multiple: /^BEGIN:VCARD/im.test(unfolded.slice(match.index + match[0].length)) };
+}
+
+async function importPortrait(value) {
+  // Only embedded images. Never request remote URLs found in a contact.
+  const data = value.replace(/^data:image\/[\w.+-]+;base64,/i, '').replace(/\s/g, '');
+  const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+  const type = bytes[0] === 255 && bytes[1] === 216 ? 'image/jpeg' :
+    bytes[0] === 137 && bytes[1] === 80 ? 'image/png' :
+    String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP' ? 'image/webp' : '';
+  if (!type) throw new Error('Unsupported portrait');
+  return preparePhoto(new Blob([bytes], { type }));
+}
+
+const importInput = document.querySelector('#import-vcf');
+const importMessage = document.querySelector('#import-message');
+let photoRevision = 0;
+importInput?.addEventListener('change', async () => {
+  const source = importInput.files[0];
+  if (!source) return;
+  if (source.size > 10 * 1024 * 1024) {
+    importMessage.textContent = 'Выберите файл .vcf размером до 10 МБ.';
+    return;
+  }
+  form.inert = true;
+  importMessage.textContent = 'Читаем контакт…';
+  try {
+    const { values, photo, multiple } = parseContact(await source.text());
+    let portrait = null;
+    if (photo) {
+      try { portrait = await importPortrait(photo); }
+      catch { /* Keep the text and offer manual photo selection. */ }
+    }
+    photoRevision++;
+    for (const [key, value] of Object.entries(values)) form.elements.namedItem(key).value = value;
+    photoInput.value = '';
+    preparedPhoto = portrait;
+    photoPreview.hidden = !portrait;
+    if (portrait) photoPreview.src = portrait;
+    else photoPreview.removeAttribute('src');
+    photoError.textContent = photo && !portrait ? 'Фото не удалось прочитать. Выберите его отдельно.' : '';
+    file = null;
+    result.hidden = true;
+    qr.replaceChildren();
+    importMessage.textContent = (multiple ? 'Загружен первый контакт из файла.' : 'Контакт загружен.') +
+      (portrait ? ' Фото добавлено.' : '') + ' Проверьте поля и нажмите «Создать визитку».';
+  } catch {
+    importMessage.textContent = 'Не удалось прочитать контакт. Выберите файл vCard (.vcf).';
+  } finally {
+    form.inert = false;
+    importInput.value = '';
+  }
+});
+
 photoInput.addEventListener('change', async () => {
+  const revision = ++photoRevision;
   preparedPhoto = null;
   photoPreview.hidden = true;
   photoError.textContent = '';
   if (!photoInput.files[0]) return;
   try {
-    preparedPhoto = await preparePhoto(photoInput.files[0]);
+    const next = await preparePhoto(photoInput.files[0]);
+    if (revision !== photoRevision) return;
+    preparedPhoto = next;
     photoPreview.src = preparedPhoto;
     photoPreview.hidden = false;
   } catch {
+    if (revision !== photoRevision) return;
     photoError.textContent = 'Этот формат фото не открылся. Попробуйте JPG или PNG.';
   }
 });
