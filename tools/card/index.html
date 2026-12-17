@@ -6,13 +6,17 @@
   <title>Моя визитка</title>
   <link rel="stylesheet" href="style.css">
   <script src="qrcode.min.js?v=71e9dc0" defer></script>
-  <script src="app.js?v=71e9dc0" defer></script>
+  <script src="app.js?v=vcf1" defer></script>
 </head>
 <body>
   <header><a href="../../index.html#eg-tools">← Полезные инструменты</a><span class="mark mark-card" aria-hidden="true"><i></i><i></i><i></i><i></i></span></header>
   <main>
     <section class="intro"><p class="eyebrow">КОНСТРУКТОР ВИЗИТКИ</p><h1>Моя <em>визитка.</em></h1><p>Заполните данные и поделитесь готовой визиткой. Адресат сможет сохранить контакт по QR-коду или файлу.</p></section>
     <form id="card-form">
+      <label class="photo-field" for="import-vcf">Загрузить контакт (.vcf)
+        <input id="import-vcf" type="file" accept=".vcf,text/vcard,text/x-vcard" aria-describedby="import-message">
+        <small id="import-message" role="status">Первый контакт из файла заменит данные формы и фото. Файл обрабатывается в браузере.</small>
+      </label>
       <label>Имя <input name="first" required autocomplete="given-name"></label>
       <label>Фамилия <input name="last" required autocomplete="family-name"></label>
       <label>Компания <input name="company" autocomplete="organization"></label>
