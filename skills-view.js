@@ -48,10 +48,8 @@
     if (now - last >= 2500) clicks = 0;
     last = now;
     clicks += 1;
-    if (clicks === 7) {
-      panel.hidden = false;
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      archive.setAttribute('aria-expanded', 'true');
+    if (clicks === 8) {
+      window.location.href = 'resume.html';
       clicks = 0;
     }
   });
