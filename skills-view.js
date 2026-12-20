@@ -38,8 +38,7 @@
 
 (() => {
   const archive = document.querySelector('[data-archive]');
-  const panel = document.getElementById('eg-archive');
-  if (!archive || !panel) return;
+  if (!archive) return;
   let clicks = 0;
   let last = 0;
   archive.addEventListener('click', event => {
