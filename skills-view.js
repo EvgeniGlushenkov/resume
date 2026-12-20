@@ -48,7 +48,7 @@
     last = now;
     clicks += 1;
     if (clicks === 8) {
-      window.location.href = 'resume.html';
+      window.location.href = 'archive-resume.html';
       clicks = 0;
     }
   });
