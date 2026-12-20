@@ -37,17 +37,22 @@
 })();
 
 (() => {
-  const kam = document.querySelector('[data-skill="kam"]');
-  if (!kam) return;
+  const archive = document.querySelector('[data-archive]');
+  const panel = document.getElementById('eg-archive');
+  if (!archive || !panel) return;
   let clicks = 0;
   let last = 0;
-  kam.addEventListener('click', event => {
+  archive.addEventListener('click', event => {
+    event.preventDefault();
     const now = performance.now();
     if (now - last >= 2500) clicks = 0;
     last = now;
-    if (++clicks === 7) {
-      event.preventDefault();
-      location.assign('avito.html');
+    clicks += 1;
+    if (clicks === 7) {
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      archive.setAttribute('aria-expanded', 'true');
+      clicks = 0;
     }
   });
 })();
