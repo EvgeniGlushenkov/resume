@@ -49,7 +49,7 @@
     last = now;
     clicks += 1;
     if (clicks === 8) {
-      window.location.href = 'archive-resume.html';
+      window.location.href = 'resume.html';
       clicks = 0;
     }
   });
